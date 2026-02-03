@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Samiksha ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      font-size: 3em;
+      animation: glow 2s infinite alternate;
+    }
+
+    .question {
+      margin: 20px 0;
+      font-size: 1.8em;
+    }
+
+    /* BIG BOUNDARY */
+    .buttons {
+      width: 600px;
+      height: 350px;
+      border: 3px dashed white;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      transition: left 0.3s ease, top 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 200px;
+      top: 150px;
+    }
+
+    #noBtn {
+      background: white;
+      color: #ff4d6d;
+      left: 330px;
+      top: 150px;
+    }
+
+    /* YES RESULT */
+    .yes-result {
+      display: none;
+      height: 100%;
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .yes-result img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    .yes-result h2 {
+      margin-top: 15px;
+      font-size: 2em;
+      color: white;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px white; }
+      to { text-shadow: 0 0 25px #ff4d6d; }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>❤️ I Love You Samiksha ❤️</h1>
+    <div class="question">Will you be my Valentine? 💖</div>
+
+    <div class="buttons" id="box">
+
+      <!-- Buttons -->
+      <button id="yesBtn">Yes 💕</button>
+      <button id="noBtn">No 🙈</button>
+
+      <!-- YES RESULT -->
+      <div class="yes-result" id="yesResult">
+        <h2>Yayyy! 💖 You said YES 😍</h2>
+        <img src="Sticker.webp" alt="Love Image">
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    // NO button movement
+    const noBtn = document.getElementById("noBtn");
+    const box = document.getElementById("box");
+
+    noBtn.addEventListener("mouseover", () => {
+      const maxX = box.clientWidth - noBtn.offsetWidth;
+      const maxY = box.clientHeight - noBtn.offsetHeight;
+
+      let x, y;
+      do {
+        x = Math.random() * maxX;
+        y = Math.random() * maxY;
+      } while (
+        Math.abs(noBtn.offsetLeft - x) < 180 &&
+        Math.abs(noBtn.offsetTop - y) < 120
+      );
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // YES click → show image + message inside box
+    document.getElementById("yesBtn").onclick = () => {
+      document.getElementById("yesBtn").style.display = "none";
+      document.getElementById("noBtn").style.display = "none";
+      document.getElementById("yesResult").style.display = "block";
+    };
+  </script>
+
+</body>
+</html>
